@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: registro-pratiche
+    runtime: node
+    plan: free            # per dati che NON si perdono ai riavvii, usa un piano con disco (starter)
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true      # generato automaticamente da Render
+      - key: DB_PATH
+        value: /var/data/registro.db
+      - key: APP_URL
+        sync: false              # da inserire dopo il primo deploy (l'URL che ti dà Render)
+      # --- E-mail (facoltativo: se vuoto, il comandante riceve il link da inoltrare a mano) ---
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+    disk:                         # richiede un piano a pagamento; sul piano free il disco NON persiste
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
