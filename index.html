@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Pratiche — Arma dei Carabinieri</title>
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+<div class="tricolore"><i></i><i></i><i></i></div>
+
+<!-- Schermate di accesso / setup / registrazione -->
+<div id="gate" class="hidden"></div>
+
+<!-- Applicazione -->
+<div id="app" class="hidden">
+  <div class="topbar"><div class="topbar-in">
+    <button class="hamb" id="hamb" onclick="toggleSidebar(event)"></button>
+    <div class="brand"><img src="/logo.png" alt="Carabinieri"><div><div class="sub" id="reparto-sub"></div></div></div>
+    <div class="tb-right">
+      <button class="iconbtn" id="bell" onclick="bellClick()"><span class="bell-badge hidden" id="bell-badge"></span></button>
+      <button class="iconbtn" id="avatar" onclick="toggleAcct(event)"></button>
+      <div class="acct hidden" id="acct"></div>
+    </div>
+  </div></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="view"></main>
+  </div>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+  <div class="actionbar"><div class="actionbar-in" id="actionbar"></div></div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
